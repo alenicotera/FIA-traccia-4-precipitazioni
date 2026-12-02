@@ -43,3 +43,20 @@ def calcola_statistiche(dati):
         })
 
     return risultati 
+def stazione_meno_piovosa(statistiche):
+    migliore = None
+    percentuale_minima = 101
+
+    for riga in statistiche:
+        station = riga["station"]
+        percentuale = riga["rainy_days_pct"]
+
+        if percentuale < percentuale_minima:
+            migliore = station
+            percentuale_minima = percentuale
+
+        elif percentuale == percentuale_minima:
+            if station < migliore:
+                migliore = station
+
+    return migliore 
