@@ -1,17 +1,7 @@
 import csv
-def calcola_statistiche(dati):
-    return [
-        {
-            "station": "S01",
-            "total_rainfall": 6.0,
-            "rainy_days_pct": 40.0,
-            "mean_rainfall_rainy_days": 3.0
-        }
-    ]
+from analysis import calcola_statistiche
+from analysis import stazione_meno_piovosa
 
-
-def stazione_meno_piovosa(statistiche):
-    return "S01"
 def leggi_dati(percorso):
     dati = []
 
@@ -127,4 +117,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
