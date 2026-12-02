@@ -10,4 +10,36 @@ def raggruppa_stazioni(dati):
 
         stazioni[station].append(rainfall)
 
-    return stazioni     
+    return stazioni   
+  
+def calcola_statistiche(dati):
+    stazioni = raggruppa_stazioni(dati)
+    risultati = []
+
+    for station in stazioni:
+        precipitazioni = stazioni[station]
+
+        totale = sum(precipitazioni)
+        giorni_totali = len(precipitazioni)
+
+        giorni_piovosi = 0
+
+        for pioggia in precipitazioni:
+            if pioggia > 0:
+                giorni_piovosi += 1
+
+        percentuale = giorni_piovosi / giorni_totali * 100
+
+        if giorni_piovosi > 0:
+            media = totale / giorni_piovosi
+        else:
+            media = 0
+
+        risultati.append({
+            "station": station,
+            "total_rainfall": totale,
+            "rainy_days_pct": percentuale,
+            "mean_rainfall_rainy_days": media
+        })
+
+    return risultati 
